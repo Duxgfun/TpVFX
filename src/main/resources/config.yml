@@ -1,0 +1,65 @@
+# ===================================================
+# TpVFX - config.yml
+# Plugin by duxg - Paper 1.21.11
+# ===================================================
+
+settings:
+  # Tu dong hien hieu ung wipe + tri hoan teleport khi nguoi choi dich chuyen
+  auto-trigger: true
+  # Nguon kich hoat CO DINH (khong chinh duoc qua config): chi
+  # TeleportCause.COMMAND (lenh /tp, /warp, ...) va TeleportCause.PLUGIN
+  # (plugin khac goi Entity#teleport). Cac nguon khac nhu ender pearl, chorus
+  # fruit, nether/end portal... KHONG kich hoat hieu ung.
+  # Wipe mac dinh dung cho auto-trigger va cho /wipe <player> khi khong ghi ro wipeId
+  default-wipe: screen_transition
+  # Trong luc man hinh dang bi wipe che kin, tam thoi chuyen nguoi choi sang
+  # Spectator va gan camera vao 1 armor stand vo hinh dung yen (Player#setSpectatorTarget)
+  # de KHOA ca goc nhin lan kha nang di chuyen - tranh truong hop nguoi choi
+  # xoay dau/di chuyen linh tinh khien cac o mau "khong theo kip", ho ra
+  # khoang trong phia sau. Tat cai nay neu no xung dot voi plugin gamemode/anticheat khac.
+  lock-camera: true
+
+# ===================================================
+# Hieu ung "wipe": luoi o mau quet cheo phu kin man hinh
+# roi hien Title chu that, sau do quet nguoc lai de mo man hinh.
+# Moi o la 1 TextDisplay CHI CO NEN (opacity nen luon 255), khong
+# co chu hien thi that su - chu bi an bang cach to mau chu TRUNG
+# mau nen (giong ky thuat /holo setline vi du ban dung de test).
+#
+# Nguoi choi CHI thuc su bi dich chuyen (khi teleport bang lenh/plugin)
+# SAU KHI man hinh da bi luoi nay che kin hoan toan (het pha wipe-in) -
+# do la do tre "chuyen canh" tu dong, khong can cau hinh gi them o day.
+#
+# Co the chinh sua tung wipe / tung frame chu rieng le bang lenh, khong
+# can sua tay file nay:
+#   /tpvfx wipe list
+#   /tpvfx wipe create <id>
+#   /tpvfx wipe delete <id>
+#   /tpvfx wipe edit <id> <field> <gia-tri>
+#   /tpvfx wipe frame <id> list|add|set|remove|clear
+# ===================================================
+wipes:
+  screen_transition:
+    rows: 5
+    cols: 5
+    tile-width: 0.35 # khoang cach (block) giua tam 2 o ke nhau, theo chieu ngang
+    tile-height: 0.35 # khoang cach (block) giua tam 2 o ke nhau, theo chieu doc
+    distance: 0.5 # khoang cach dat luoi truoc mat (block)
+    roll-degrees: 45 # o mau nghieng 45 do (kieu kim cuong) nhu ban mo ta
+    stagger-ticks: 1 # 1 tick giua moi "song cheo" -> quet nhanh, tang so nay de quet cham hon
+    hold-ticks: 40 # so tick giu man hinh phu kin (hien title trong luc nay)
+    color: '#e3b668' # mau nen (RGB) - opacity luon co dinh la 255
+    scale-x: 3.0 # can chinh trong game cho khung nen khop khoang cach luoi o tren
+    scale-y: 3.0
+    filler: "o" # ky tu "chu" gia de ep khung nen hien ra (bi an do trung mau nen)
+    title-frame-interval-ticks: 8
+    title-frames:
+    - <white><bold>confiq.click
+    - <white><bold>đang tải địa hình
+    - <white><bold>đang tải địa hình.
+    - <white><bold>đang tải địa hình..
+    - <white><bold>đang tải địa hình...
+    sound: minecraft:block.portal.travel
+    volume: 0.3
+    pitch: 1.1
+

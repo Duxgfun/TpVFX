@@ -1,0 +1,20 @@
+name: TpVFX
+version: 'beta-0.1.0'
+main: net.duxg.tpvfx.TpVFXPlugin
+api-version: '1.21'
+author: duxg
+description: A Teleport Animation plugin
+
+commands:
+  wipe:
+    usage: "/wipe <player> [wipeId]"
+    permission: tpvfx.use
+  tpvfx:
+    usage: "/tpvfx reload | /tpvfx wipe <list|create|delete|edit|frame> ..."
+    permission: tpvfx.admin
+
+permissions:
+  tpvfx.use:
+    default: op
+  tpvfx.admin:
+    default: op
